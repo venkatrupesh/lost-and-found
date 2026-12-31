@@ -1,102 +1,37 @@
-<<<<<<< HEAD
-# Lost & Found Website
+# Lost & Found — item reporting and matching
 
-A modern web application for managing lost and found items with separate user and admin dashboards.
+A Flask-based web application for reporting lost and found items, reviewing submitted reports and exploring potential matches.
 
-## Features
+**Stack:** Python · Flask · HTML · CSS · JavaScript · SQL
 
-### User Dashboard
-- Report lost items with detailed descriptions
-- Report found items to help others
-- View personal reports and track status
-- Clean, responsive UI design
+## Application workflows
 
-### Admin Dashboard
-- View all submitted reports (lost and found)
-- Automatic matching system between lost and found items
-- Email notifications for matches
-- Comprehensive reporting system
+- User-facing lost and found report submission and status tracking.
+- Administrative review of submitted reports.
+- Matching and notification logic for potential item matches.
+- Google authentication and email integration components.
 
-## Technology Stack
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Backend**: Flask (Python)
-- **Database**: SQLite
-- **Email**: SMTP for notifications
+## Repository layout
 
-## Setup Instructions
+| Path | Purpose |
+| --- | --- |
+| `app.py`, `api/` | Application and API |
+| `models.py`, `database.sql` | Data model and schema |
+| `auth.py`, `google_auth.py` | Authentication |
+| `gmail_checker.py`, `tasks.py` | Email and background tasks |
+| `templates/`, `static/`, `public/` | Interface and assets |
+| `requirements.txt`, `vercel.json` | Dependencies and deployment configuration |
 
-### 1. Install Dependencies
-```bash
-pip install -r requirements.txt
+## Local setup
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-### 2. Configure Email (Optional)
-For email notifications, update the email settings in app.py:
-```python
-# Update these with your email credentials
-server.login('your_email@gmail.com', 'your_app_password')
-```
+Open `http://localhost:5000`. Review [config.py](config.py), [Google setup](GOOGLE_SETUP.md) and the database configuration before running integrations. Use environment variables and test accounts; never commit credentials or real personal reports.
 
-### 3. Run the Application
-```bash
-python app.py
-```
+## Status
 
-Visit `http://localhost:5000` to access the application.
-
-## Usage
-
-### For Users
-1. Go to User Dashboard
-2. Report lost or found items using the forms
-3. View your reports by entering your email
-4. Receive email notifications when matches are found
-
-### For Admins
-1. Go to Admin Dashboard
-2. View all reports from all users
-3. Use the matching system to find potential matches
-4. Send notifications to users when matches are found
-
-## File Structure
-```
-lost-and-found/
-├── app.py                 # Main Flask application
-├── database.sql           # Database schema
-├── requirements.txt       # Python dependencies
-├── static/
-│   ├── css/
-│   │   └── style.css     # Main stylesheet
-│   └── js/
-│       └── main.js       # JavaScript functionality
-└── templates/
-    ├── base.html         # Base template
-    ├── index.html        # Home page
-    ├── user_dashboard.html
-    ├── admin_dashboard.html
-    ├── report_lost.html
-    ├── report_found.html
-    └── my_reports.html
-```
-
-## Features Implemented
-
-✅ Clean, modern UI design with gradient backgrounds
-✅ Responsive design for mobile and desktop
-✅ User dashboard with report forms
-✅ Admin dashboard with all reports view
-✅ Automatic matching system
-✅ Email notifications for matches
-✅ Form validation and error handling
-✅ MySQL database integration
-✅ Report tracking and status management
-
-## Security Notes
-- Remember to use environment variables for sensitive data
-- Update email credentials before deployment
-- Use HTTPS in production
-- Implement proper authentication for admin dashboard
-=======
-# lost-and-found
-never lost again 
->>>>>>> 1c6ca1e078e246ddf8ed72134707b30c158f180d
+Development prototype. Review the authentication, notification, database and deployment settings before public use. Live integrations and matching accuracy are not independently verified.
